@@ -1,0 +1,17 @@
+{
+  "name": "IssueHub - Issue Tracking & Resolution",
+  "short_name": "IssueHub",
+  "description": "Centralized issue tracking and facility management platform",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/"
+}

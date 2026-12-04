@@ -1,0 +1,37 @@
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Environment files (keep .env.example)
+.env.local
+.env.production
+
+# See backend/.gitignore and frontend/.gitignore for specific ignores
+
+.env
+.env.*
+!.env.example
+IssueHub/
