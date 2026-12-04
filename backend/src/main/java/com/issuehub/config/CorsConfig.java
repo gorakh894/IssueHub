@@ -34,16 +34,16 @@ public class CorsConfig {
         Set<String> originSet = new LinkedHashSet<>();
         Arrays.stream(origins.split(","))
                 .map(String::trim)
+                .map(s -> s.replaceAll("^[\"']+|[\"']+$", ""))
                 .map(s -> s.replaceAll("/+$", ""))
                 .filter(s -> !s.isEmpty())
                 .forEach(originSet::add);
         originSet.addAll(List.of(
-                "http://localhost:5173",
-                "http://localhost:5174",
-                "http://localhost:5175",
-                "http://localhost:4173",
-                "http://127.0.0.1:5173",
-                "http://127.0.0.1:5174"
+                "http://localhost:*",
+                "http://127.0.0.1:*",
+                "https://*.vercel.app",
+                "https://*.onrender.com",
+                "https://*.netlify.app"
         ));
         configuration.setAllowedOriginPatterns(new ArrayList<>(originSet));
         
