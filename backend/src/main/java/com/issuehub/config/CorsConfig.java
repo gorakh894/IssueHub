@@ -34,6 +34,7 @@ public class CorsConfig {
         Set<String> originSet = new LinkedHashSet<>();
         Arrays.stream(origins.split(","))
                 .map(String::trim)
+                .map(s -> s.replaceAll("/+$", ""))
                 .filter(s -> !s.isEmpty())
                 .forEach(originSet::add);
         originSet.addAll(List.of(
@@ -44,7 +45,7 @@ public class CorsConfig {
                 "http://127.0.0.1:5173",
                 "http://127.0.0.1:5174"
         ));
-        configuration.setAllowedOrigins(new ArrayList<>(originSet));
+        configuration.setAllowedOriginPatterns(new ArrayList<>(originSet));
         
         // Allow all HTTP methods
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
